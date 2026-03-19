@@ -1,0 +1,203 @@
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+* {
+    transition-property: background, background-color, background-image, color, border-color;
+    transition-duration: 1s;
+}
+
+.notransition *, .notransition {
+  -webkit-transition: none !important;
+  -moz-transition: none !important;
+  -o-transition: none !important;
+  transition: none !important;
+}
+
+body {
+    font-family: 'Courier New', Courier, monospace;
+    background-image: url(tile.png);
+    background-size: 30px 30px;
+    overflow-y: scroll;
+}
+
+body.darkMode {
+    background-image: url(darktile.png);
+}
+
+.banner {
+    width: 100%;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
+    max-height: 450px;
+    object-fit: cover;
+}
+
+nav {
+    display: grid;
+    gap: 5px;
+    padding: 5px;
+    grid-template-columns: repeat(4, 1fr);
+    height: 40px;
+    justify-content: space-evenly;
+    position: sticky;
+    top: 0px;
+    z-index: 2;
+}
+
+button {
+    transition: none;
+    font-family: 'Courier New', Courier, monospace;
+    background: linear-gradient(white,rgb(233, 233, 233));
+    font-weight: bold;
+    border: 5px solid rgb(154, 154, 154);
+    border-color: rgb(236, 236, 236) rgb(236, 236, 236) rgb(154, 154, 154) rgb(154, 154, 154);
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.darkMode button {
+    background: linear-gradient(rgb(43, 43, 43), rgb(29, 29, 29));
+    color: white;
+    border-color: rgb(48, 48, 48) rgb(48, 48, 48) black black;
+}
+
+nav button {
+    height: 100%;
+}
+
+button:hover {
+    background: linear-gradient(rgb(151, 151, 151), darkgray);
+    border-width: 0;
+    position: relative;
+    top: 2px;
+}
+
+.darkMode button:hover {
+    background: linear-gradient(rgb(50, 50, 50), rgb(58, 58, 58));
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+main {
+    background-color: rgba(255, 255, 255, 0.45);
+    border: 3px solid white;
+    padding: 20px;
+    padding-top: 0;
+    backdrop-filter: blur(3px);
+    width: 50%;
+    margin: 5px auto 10px auto;
+}
+
+.darkMode main {
+    background-color: rgba(0, 0, 0, 0.45);
+    border-color: black;
+    color: white;
+}
+
+.darkMode section {
+    border-color: black;
+}
+
+.grid {
+    display: grid;
+    gap: 10px;
+    justify-content: center;
+    align-content: center;
+    text-align: center;
+    padding: 5px;
+}
+
+.grid div {
+    border: 2px solid white;
+    padding: 5px;
+}
+
+.darkMode .grid div {
+    border-color: black;
+}
+
+.grid div {
+    background: rgba(255, 255, 255, 0.2);
+}
+ 
+.darkMode .grid div {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.float-left {
+    float: left;
+    margin-right: 5px;
+}
+
+.float-right {
+    float: right;
+    margin-left: 5px;
+}
+
+img {
+    max-height: 100%;
+}
+
+footer {
+    display:grid;
+    justify-content: center;
+    align-content: center;
+    height: 100px;
+}
+
+footer button {
+    width: 200px;
+    height: 50px;
+}
+
+#darkModeToggle {
+    position: fixed;
+    bottom: 40px;
+    right: 0px;
+    height: 50px;
+    width: 50px;
+    z-index: 1;
+}
+
+#darkModeToggle:hover {
+    opacity: .75;
+}
+
+#darkModeToggle:active {
+    opacity: 1;
+}
+
+.note {
+    font-style: italic;
+    font-size: small;
+}
+
+form .note {
+    margin-bottom: -2px;
+}
+
+form div {
+    margin-bottom: 10px;
+}
+
+#character {
+    position: absolute;
+    bottom: -50px;
+    right: -20px;
+}
+
+section:last-child p:last-child {
+    margin-right: 50px;
+}
+
+@media screen and (width < 960px) {
+    main {
+        width: auto;
+        margin: 10px;
+    }
+    html, body {
+        scrollbar-width: none;
+    }
+}

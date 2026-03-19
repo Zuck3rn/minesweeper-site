@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width initial-scale=1">
+        <title>A Site about Minesweeper</title>
+        <link rel="icon" href="./icon.png">
+        <link rel="stylesheet" href="./style.css">
+        <link rel="stylesheet" href="./features.css">
+        <script src="./script.js" defer></script>
+    </head>
+    <body id="#top">
+        <img id="darkModeToggle" src="./LightMode.png" onclick="darkMode()">
+        <header>
+            <img src="banner.png" alt="Minesweeper Banner" class="banner">
+        </header>
+        <nav>
+            <button onclick="location.href='index.html'">Home</button>
+            <button onclick="location.href='minesweeper.html'">Minesweeper</button>
+            <button onclick="location.href='logic.html'">Minesweeper Logic</button>
+            <button onclick="location.href='features.html'">Minesweeper Features</button>
+        </nav>
+        <main>
+            <h2>Minesweeper Features</h2>
+            <img src="Character.png" alt="Drawing of a Minesweeper Mine themed Character" id="character" width="100">
+            <p>Okay, you might be wondering, bro what're you talking about. Are you sure you're not just making stuff up so you can reach that 4 page minimum? Which- Granted it's partially true, but also YOU'RE WRONG! There's actually a lot that goes into Minesweeper than you'd originally think.</p>
+            <div class="grid features">
+                <div>
+                    <h3>Right Click</h3>
+                    <p>This might sound crazy, but some minesweepers straight up don't have a right click. Well- primarily just the ones that only run in Javascript as there isn't a clean way to get right click input, even then, it's still genuinely barbariac how some minesweepers don't have it so you right click to flag. What do they do instead you might ask? They have you HOLD DOWN THE MOUSE. Which- I think is genuinely ridiculous. If you can't right click to flag, then honestly I don't think making a minesweeper is worth it.</p>
+                </div>
+                <div>
+                    <h3>CHORDING.</h3>
+                    <p>Why did you put this one in all caps? I can already tell you're asking, well it's because this is EASILY. THE most IMPORTANT feature that isn't strictly necessary, but honestly it kinda is. Lemme explain.</p>
+                    <p>Chording is an action you can take in minesweeper where if you have flagged the required number of tiles for a number tile, it clears every other tile for ONE CLICK. Which is AWESOME.</p>
+                    <img src="Chord.png" alt="Minesweeper Screenshot showing a 1 next to 1 flagged tile" id="chord" onclick="chord()" width="150" height="150">
+                    <p>Every Minesweeper game needs chording. NO QUESTIONS ASKED.</p>
+                    <p>Not to mention, there's different levels of chording, the one I showed was regular chording, but there's also chording for flagging, as in if there's the same number of unopened tiles as the number, all unopened tiles get flagged, as well as flag count chording where if there are 0 flags left, it clears ALL OTHER TILES. The only place I've seen it show up is BroomSweeper, and so far it's a really sick mechanic.</p>
+                </div>
+                <div>
+                    <h3>Flag Clear</h3>
+                    <p>In most games of Minesweeper, you only win if you clear all the non-mine tiles. Which, generally speaking works perfectly fine, but in some specific cases like with 50/50s or just generally patterns that have probability, being able to win is now completely luck based, and is pretty much a robbed win!</p>
+                    <p class="note">* Of course I'm being dramatic, but that's how it really feels sometimes!</p>
+                    <p>And that's what Flag Clear solves! Basically, instead of the game being considered solved only when you clear all non-mine tiles, it also counts it if you flag all the mines! Which, technically speaking means you could solve a game without even opening a tile, but also the chances of you getting it right, even on the easiest setting? Near 0. I would do the math, but honestly I'm not the greatest as probability.</p>
+                </div>
+            </div>
+            <p>Assuming this is the last page you go through, thanks for checking out my website!</p>
+        </main>
+        <footer>
+            <button onclick="location.href='#top'">Back to Top</button>
+        </footer>
+    </body>
+</html>

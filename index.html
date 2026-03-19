@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width initial-scale=1">
+        <title>A Site about Minesweeper</title>
+        <link rel="icon" href="./icon.png">
+        <link rel="stylesheet" href="./style.css">
+        <script src="./script.js" defer></script>
+    </head>
+    <body id="#top">
+        <img id="darkModeToggle" src="./LightMode.png" onclick="darkMode()">
+        <header>
+            <img src="banner.png" alt="Minesweeper Banner" class="banner">
+        </header>
+        <nav>
+            <button onclick="location.href='index.html'">Home</button>
+            <button onclick="location.href='minesweeper.html'">Minesweeper</button>
+            <button onclick="location.href='logic.html'">Minesweeper Logic</button>
+            <button onclick="location.href='features.html'">Minesweeper Features</button>
+        </nav>
+        <main>
+            <h2>A Site about Minesweeper</h2>
+            <hr>
+            <section>
+                <h3>The Game</h3>
+                <img src="./ExampleGame.png" alt="A Game of Minesweeper at expert difficulty completed" class="float-right" height="140">
+                <p>Minesweeper is a puzzle game where the premise is to locate all the mines in a grid, and to clear out all the other tiles. The only tools being given to you are the numbers of bombs around a tile, and flags to help you mark where you mines are. The game itself is one of the most recognizable computer games, compared to the likes of Solitaire, Purple Place, and Space Pinball. Although, in my personal opinion, Minesweeper is both the most mentally exercising, while also being the most fun at the same time.</p>
+            </section>
+            <hr>
+            <section>
+                <h3>The Origins</h3>
+                <img src="Minesweeper98.png" alt="A completed game of a recreation of Minesweeper for windows 98, of easy mode" class="float-left" height="200">
+                <p>Minesweeper, also called Flower Field, first showed up on Windows Computers back as part of the entertainment pack for Windows 98. It continued to be a default game for windows computers until Windows 8, where it was then relegated to being a free downloadable software on the Microsoft Store.</p>
+                <p>Minesweeper's origins are often heavily debated, as many credit Microsoft as the original creators of the game back in the 1990s, mined-out is also often credited to being the earliest version/inspiration for minesweeper. While one of the creators of Microsoft's Minesweeper, Curt Johnson, has stated before that Minesweeper was inpsired by another game, he has denied it to be Mined-out.</p>
+            </section>
+            <hr>
+            <section>
+                <h3>The Reason</h3>
+                <p>The reason I enjoy this game is because it's honestly just a game I fairly understand well, as someone who generally speaking plays it a lot. Not to mention it also has been included as a minigame in a lot of various games such as Minecraft's April Fools Update 2014, while also being fairly simple to understand.</p>
+            </section>
+            <hr>
+            <section>
+                <h3>The Form</h3>
+                <p>I honestly can't think of a good way to fit in a form so I'm just going to stick it directly onto the end here.</p>
+                <form method="POST" action="https://script.google.com/macros/s/AKfycbz6cewkwC6P68-qotOokhBb_v1Zxr3aozRItX-rFramd4p_7R3XzwHLj7o1mN-6Okez/exec">
+                    <div>
+                        <p>How would you rate this Website?</p>
+                        <p class="note">*Required</p>
+                        <label for="stars-5">5 Stars</label><input type="radio" name="rating" id="stars-5" value="5 stars">
+                    </div>
+                    <div>
+                        <label for="feedback">Feedback?</label>
+                        <br>
+                        <textarea name="feedback" id="feedback" placeholder="Nope! This is the best Website ever!" cols="50" rows="3"></textarea>
+                    </div>
+                    <input type="submit" value="Submit!">
+                </form>
+            </section>
+            <img src="Character.png" alt="Drawing of a Minesweeper Mine themed Character" id="character" width="100">
+        </main>
+        <footer>
+            <button onclick="location.href='#top'">Back to Top</button>
+        </footer>
+    </body>
+</html>

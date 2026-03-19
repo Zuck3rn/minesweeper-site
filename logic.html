@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width initial-scale=1">
+        <title>A Site about Minesweeper</title>
+        <link rel="icon" href="./icon.png">
+        <link rel="stylesheet" href="./style.css">
+        <link rel="stylesheet" href="./logic.css">
+        <script src="./script.js" defer></script>
+    </head>
+    <body id="#top">
+        <img id="darkModeToggle" src="./LightMode.png" onclick="darkMode()">
+        <header>
+            <img src="banner.png" alt="Minesweeper Banner" class="banner">
+        </header>
+        <nav>
+            <button onclick="location.href='index.html'">Home</button>
+            <button onclick="location.href='minesweeper.html'">Minesweeper</button>
+            <button onclick="location.href='logic.html'">Minesweeper Logic</button>
+            <button onclick="location.href='features.html'">Minesweeper Features</button>
+        </nav>
+        <main>
+            <h2>Minesweeper Logic</h2>
+            <img src="Character.png" alt="Drawing of a Minesweeper Mine themed Character" id="character" width="100">
+            <section>
+                <h3>Simple Patterns</h3>
+                <p>Simple patterns are the backbone of solving Minesweeper games. Once you have mastered the idea of Patterns, every game will at the very least become infinitely easier.</p>
+                <p class="note">* All Screenshots were taken in <a href="https://heptaveegesimal.com/2018/advent-calendar/" target="_blank">Heptaveegesimal</a>, Day 61.</p>
+                <div class="grid patterns">
+                    <div>
+                        <h3>1 corner</h3>
+                        <img src="1corner.png" alt="Minesweeper screenshot showing 3 1s surrounding an unopened tile." onclick="patternFlag('1corner')" id="1corner">
+                        <p>This is probably the easiest pattern to get, trivial even. When there's 3 1s that hook around the corner of an unopened tile, that tile is a mine.</p>
+                        <p class="note">* It should be noted that it only works if the corner is alone, as in there aren't any other unopened tiles next to the corner 1.</p>
+                    </div>
+                    <div>
+                        <h3>2-3-2 line</h3>
+                        <img src="232.png" alt="Minesweeper screenshot showing a 2, a 3, and a 2 lined up against 3 unopened tiles" onclick="patternFlag('232')" id="232">
+                        <p>This is probably another trivial one, but still good to go over. If you have a 2-3-2 pattern, that means you have a wall of Mines and all the tiles beneath them are Mines</p>
+                    </div>
+                    <div>
+                        <h3>1 Pair</h3>
+                        <img src="1pair.png" alt="Minesweeper screenshot showing 3 1s next paired up perpendicular to a wall" onclick="patternFlag('1pair')" id="1pair">
+                        <p>This is roughly one step up from the 1 corner pattern, so basically when you have 3 1s against a wall and the other tiles around, that means a mine has to be within one of the two tiles next to the wall, so the last 1 tile has to be safe and thus can be cleared.</p>
+                    </div>
+                    <div>
+                        <h3>1-2-1 line</h3>
+                        <img src="121.png" alt="Minesweeper screenshot showing a 1, a 2, and a 1 lined up against eachother." onclick="patternFlag('121')" id="121">
+                        <p>This pattern is very similar to a 1-2 pair, and you might be wondering, what's different? Well, not much honestly. In fact it's pretty much 2 1-2 pairs stacked together! Since there can only be one mine in 2 of the 3 available tiles, the other tile has to be a mine, and that applies to both sides, which means we've found 2 mines through the process!</p>
+                    </div>
+                    <div>
+                        <h3>1-2 pair</h3>
+                        <img src="12.png" alt="Minesweeper screenshot showing a 2 and a 1 paired up" onclick="patternFlag('12')" id="12">
+                        <p>This pattern builds off from the 1 pair where, because there has to be 2 mines amongst the 3 open squares, and 2 out of those 3 squares can only have 1 mine thanks to the 1, that means the other tile has to be a mine to meet that 2 requirement.</p>
+                    </div>
+                    <div>
+                        <h3>1-3-1 corner</h3>
+                        <img src="131.png" alt="Minesweeper screenshot showing a 1, 3, and a 1 packed into a corner" onclick="patternFlag('131')" id="131">
+                        <p>This one admittedly probably looks scarier than the other patterns, but it's really just 2 1-2 pairs stacked on top of eachother. Since there's 3 mines in the 5 tiles, and 2 can only have 1 mine, and another 2 can only have 1 mine, that means the 5th tile in the corner has to be a mine.</p>
+                    </div>
+                </div>
+                <p>These are just a few of the basic patterns, but a lot of these have roughly the same general concepts of pairing up tiles, and matching numbers with mines.</p>
+            </section>
+            <section>
+                <h3>Combining Patterns</h3>
+                <img src="Step0.png" alt="A Minesweeper Game Being completed" class="float-left" onclick="steps()" id="step" width="300" height="300">
+                <p>When it comes to playing minesweeper, it's literally just as simple as applying these steps recursively until you have a solved board! A lot of the times that's all you realy need to solve a minesweeper game.</p>
+            </section>
+            <section>
+                <h3>Mine Counting</h3>
+                <img src="Count.png" alt="Minesweeper Screenshot showing 6 uncleared tiles with 3s and 2s surrounding it" id="count" onclick="count()" class="float-left">
+                <p>Mine counting is when you take the number of remaining mines to determine where the mines are pretty much! For example, There's 6 tiles here, 2 we can't reach because it's in a corner. Because of this, it's impossible to solve, but, with mine counting we can figure out how many mines are there, in this case, we have 6 unmarked mines and 6 unmarked tiles, which means all the unmarked tiles are all mines.</p>
+                <br>
+                <img src="8.png" alt="Minesweeper Screenshot showing an 8 surrounded by its mines." class="float-right no-hover">
+                <p>We can use this principle to also find 8s, as they're impossible to find otherwise, due to being closed in from all sides! Same with 9s too, but 9s technically don't exist as it'd require the number tile to also be a mine which is impossible.</p>
+            </section>
+            <section>
+                <h3>Mine Probability</h3>
+                <img src="Bad.png" alt="Minesweeper Screenshot showing an almost completely uncleared board except for a 1 and 2 in opposite corners" class="float-right no-hover" height="100">
+                <p>Admittedly, at some point logic can only take you so far and that's when you sort of just have to throw in the towel and guess. Thankfully, a lot of times there's still ways to make explosions less likely!</p>
+                <p>For example, in this case, picking a tile next to the 1 would be safer as it'd be a 1 in 3 instead of a 2 in 3, so you're less likely to lose there!</p>
+                <p>Even then, if you play perfectly, sometimes you just can't win, as there's something in minesweeper that's called a 50/50. Which refers to a mine pattern where it's impossible to make it so winning is in your favor, one common pattern is this.</p>
+                <img src="Worse.png" alt="Minesweeper Screenshot showing a T shaped set of uncleared tiles with various 1s, 2s, and 3s around it." class="no-hover">
+                <p>Either possibility of the Mine being in either unmarked tile is equaly likely, hence the name 50/50. Honestly this is something we all have to face as Minesweeper players, and ultimately it comes down to how you face them when you play which will be what determines if you're actually good or not. This is hyperbolic of course, but still. In the end that's everything you need to know about Minesweeper Logic!</p>
+            </section>
+        </main>
+        <footer>
+            <button onclick="location.href='#top'">Back to Top</button>
+        </footer>
+    </body>
+</html>
