@@ -10,7 +10,8 @@ main {
     align-content: center;
 }
 
-h6 {
+h5 {
+    font-size: smaller;
     margin-top: -20px;
 }
 
